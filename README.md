@@ -1,114 +1,72 @@
-# DNS & Routing Lists (Auto-updated every 6 hours)
+# DNS & Routing Lists
 
-Автоматически собираемый раз в **6 часов** набор из четырёх готовых списков под личный VPN-сервер и DNS-резолвер:
+[![Build DNS & Routing Lists](https://github.com/vathmiel/dns-routing-lists/actions/workflows/build.yml/badge.svg)](https://github.com/vathmiel/dns-routing-lists/actions/workflows/build.yml)
 
-| Список | Назначение | Основные артефакты в `dist/` |
-| :--- | :--- | :--- |
-| **`comfort`** | DNS-блокировка для пользователей VPN (минимум ложных срабатываний): `OISD Big` + `AdGuard DNS Filter` (RU/СНГ) + `HaGeZi TIF Medium` + `HaGeZi Referral Allowlist` | `adblock.txt`, `domains.txt`, `hosts.txt`, `rpz.txt`, `sing-box.srs` |
-| **`strict`** | Жёсткая DNS-блокировка для себя: `HaGeZi Multi Pro++` + `TIF Full` + `Badware Hoster` + `Spam TLDs` + `AdGuard DNS` + DNS-валидированный срез `AdGuard Russian` + ручной RU/СНГ телеметрия-слой + защитный allowlist | `adblock.txt`, `domains.txt`, `hosts.txt`, `rpz.txt`, `sing-box.srs` |
-| **`user-direct`** | Клиентский список прямой маршрутизации на основе `hydraponique/roscomvpn-routing`: `whitelist`, `category-ru`, `apple`, `microsoft`, `pinterest`, игры (`steam`, `epic-games`, `riot`, `escapefromtarkov`, `faceit`) + `geoip:whitelist` и `geoip:direct` | `sing-box.srs`, `sing-box.json`, `domains.txt`, `ip_cidr.txt` |
-| **`server-block`** | Серверный список защиты VPS (`drop`/`reject`) на основе `hydraponique/roscomvpn-routing`: `geosite:private`, `geoip:private`, `geosite:torrent` | `sing-box.srs`, `sing-box.json`, `domains.txt`, `ip_cidr.txt` |
+Автоматически обновляемый каждые **6 часов** генератор оптимизированных списков для личного DNS-резолвера и `sing-box` VPN.
+
+Собранные артефакты публикуются в отдельную orphan-ветку **[`dist`](https://github.com/vathmiel/dns-routing-lists/tree/dist)** (всегда ровно 1 коммит — история репозитория не разрастается).
 
 ---
 
-## Быстрый старт (автообновление через GitHub Actions)
+## Готовые списки и прямые ссылки
 
-1. Создайте репозиторий на GitHub (публичный — чтобы отдавать файлы через `raw.githubusercontent.com` или `cdn.jsdelivr.net` без токена) и запушьте эту папку:
-   ```bash
-   cd dns-routing-lists
-   git init -b main
-   git add .
-   git commit -m "Initial DNS & routing lists generator"
-   git remote add origin https://github.com/vathmiel/dns-routing-lists.git
-   git push -u origin main
-   ```
-2. В настройках репозитория (**Settings → Actions → General → Workflow permissions**) убедитесь, что включено **Read and write permissions**.
-3. Workflow `.github/workflows/build.yml` автоматически запустится сразу после пуша и опубликует готовые артефакты в отдельную orphan-ветку **`dist`** (всегда ровно 1 коммит — история Git не раздувается), а затем будет пересобирать их **каждые 6 часов** (`0 */6 * * *`) и при каждом изменении `config/` или `lists/`.
+Актуальная статистика последней сборки и дата обновления: **[`MANIFEST.md`](https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/MANIFEST.md)** · **[`stats.json`](https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/stats.json)**
 
-### Локальный запуск (или через cron на своём VPS)
+| Список | Назначение | Основная ссылка (`raw.githubusercontent.com`) | Все доступные форматы в ветке `dist` |
+| :--- | :--- | :--- | :--- |
+| **`comfort`** | DNS-фильтрация для пользователей VPN (минимум ложных срабатываний + RU/СНГ) | [`comfort/adblock.txt`](https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/comfort/adblock.txt) | `adblock.txt`, `domains.txt`, `hosts.txt`, `rpz.txt`, `sing-box.srs`, `sing-box.json` |
+| **`strict`** | Жёсткая DNS-фильтрация для себя (реклама, трекеры, безопасность, спам-TLD, сильный RU/СНГ) | [`strict/adblock.txt`](https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/strict/adblock.txt) | `adblock.txt`, `domains.txt`, `hosts.txt`, `rpz.txt`, `sing-box.srs`, `sing-box.json` |
+| **`user-direct`** | Клиентская маршрутизация `direct` (RU/BY, пуши, игры) на основе `roscomvpn-routing` | [`user-direct/sing-box.srs`](https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/user-direct/sing-box.srs) | `sing-box.srs`, `sing-box.json`, `domains.txt`, `ip_cidr.txt` |
+| **`server-block`** | Серверная защита VPS (`reject`/`drop`: приватные сети и торренты) | [`server-block/sing-box.srs`](https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/server-block/sing-box.srs) | `sing-box.srs`, `sing-box.json`, `domains.txt`, `ip_cidr.txt` |
 
-Требуются `node` (18+), `python3` (3.10+) и бинарник `sing-box` в `PATH`:
-```bash
-npm install
-bash scripts/build.sh
-```
-Для обновления раз в 6 часов на сервере через `crontab -e`:
-```cron
-0 */6 * * * cd /opt/dns-routing-lists && bash scripts/build.sh >> /var/log/dns-lists.log 2>&1
-```
+> **CDN-зеркало (jsDelivr):** любой файл из ветки `dist` также доступен по адресу `https://cdn.jsdelivr.net/gh/vathmiel/dns-routing-lists@dist/<путь>` (кэш до ~12 часов; у `raw.githubusercontent.com` кэш ~5 минут).
 
 ---
 
-## Как легко подключать готовые списки
+## Быстрое подключение
 
-Замените `vathmiel/dns-routing-lists` на ваш GitHub. Все собранные файлы лежат в корне ветки **`dist`**:
-* `https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/...` (обновляется через ~5 минут после сборки)
-* `https://cdn.jsdelivr.net/gh/vathmiel/dns-routing-lists@dist/...` (быстрый CDN, кэш до ~12 часов)
+* **AdGuard Home / Pi-hole v6 / Blocky:** добавьте `comfort/adblock.txt` для профиля пользователей и `strict/adblock.txt` для личного профиля.
+* **Клиентский `sing-box`:** подключите `user-direct/sing-box.srs` с `"download_detour": "proxy"` и `"update_interval": "6h"`.
+* **Серверный `sing-box`:** подключите `server-block/sing-box.srs` с действием `"action": "reject"` (+ правило `protocol: ["bittorrent"]`).
 
-### 1. AdGuard Home / Pi-hole v6 / Blocky
-* **Для профиля пользователей (`comfort`):**
-  `https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/comfort/adblock.txt`
-* **Для личного профиля (`strict`):**
-  `https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/strict/adblock.txt`
-
-*(Для SmartDNS / Technitium можно использовать `domains.txt`, для Unbound / BIND / Knot — `rpz.txt` с готовыми `rpz-passthru.` правилами.)*
-
-### 2. Клиентский `sing-box` (`user-direct`)
-```json
-{
-  "route": {
-    "rule_set": [
-      {
-        "tag": "user-direct",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/user-direct/sing-box.srs",
-        "download_detour": "proxy",
-        "update_interval": "6h"
-      }
-    ],
-    "rules": [
-      { "rule_set": ["user-direct"], "outbound": "direct" }
-    ],
-    "final": "proxy"
-  }
-}
-```
-> **Примечание по Twitch:** категория `twitch` не включена в `user-direct` по умолчанию, потому что в `roscomvpn-routing` для отключения рекламы на Twitch правило `twitch-ads` должно стоять выше `twitch`. Если хотите разгрузить Twitch — добавьте `twitch` в `config/routing.json` и поставьте `twitch-ads.srs` на клиенте выше `user-direct`.
-
-### 3. Серверный `sing-box` (`server-block`)
-```json
-{
-  "route": {
-    "rule_set": [
-      {
-        "tag": "server-block",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/server-block/sing-box.srs",
-        "update_interval": "6h"
-      }
-    ],
-    "rules": [
-      { "protocol": ["bittorrent"], "action": "reject" },
-      { "rule_set": ["server-block"], "action": "reject" }
-    ],
-    "final": "direct"
-  }
-}
-```
+Готовые конфиги для всех резолверов и `sing-box` находятся в **[docs/USAGE.md](docs/USAGE.md)**.
 
 ---
 
-## Как редактировать списки под себя (без правки кода)
+## Документация
 
-| Что хотите изменить | Какой файл править |
+| Документ | Содержание |
 | :--- | :--- |
-| Разблокировать домен для пользователей | `lists/comfort-allow.txt` (1 домен на строку) |
-| Заблокировать доп. домен для пользователей | `lists/comfort-deny.txt` |
-| Защитить домен от блокировки в `strict` | `lists/strict-allow.txt` |
-| Дополнить RU/СНГ телеметрию или личные блоки в `strict` | `lists/strict-ru-telemetry.txt` / `lists/strict-deny.txt` |
-| Добавить `Native Trackers` (Windows/Apple/Samsung/Xiaomi/LG) | Добавить URL в `config/strict.compiler.json` |
-| Добавить или убрать домены/CIDR в `user-direct` | `lists/user-direct-extra.txt` / `lists/user-direct-exclude.txt` |
-| Добавить или убрать домены/CIDR в `server-block` | `lists/server-block-extra.txt` / `lists/server-block-exclude.txt` |
-| Изменить набор категорий `roscomvpn-routing` | `config/routing.json` |
+| **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | Схема пайплайна сборки, оптимизации (схлопывание поддоменов, CIDR, `$denyallow`, `OR`-логика `sing-box`) и публикация в ветку `dist` |
+| **[docs/LISTS.md](docs/LISTS.md)** | Полный разбор источников каждого из 4 списков, отличия `comfort` и `strict`, RU/СНГ-логика и описание всех выходных форматов |
+| **[docs/USAGE.md](docs/USAGE.md)** | Готовые примеры интеграции: AdGuard Home (2 профиля), Blocky, Pi-hole v6, Unbound/BIND (RPZ), SmartDNS, клиентский и серверный `sing-box` |
+| **[docs/MAINTENANCE.md](docs/MAINTENANCE.md)** | Добавление исключений и доменов, подключение `HaGeZi Native Trackers`, разбор поломок, локальный запуск и нюансы GitHub Actions |
+
+---
+
+## Структура репозитория
+
+```text
+.
+├── .github/workflows/build.yml   # Автосборка каждые 6 часов и публикация в orphan-ветку dist
+├── config/
+│   ├── comfort.compiler.json     # Источники @adguard/hostlist-compiler для comfort
+│   ├── strict.compiler.json      # Источники @adguard/hostlist-compiler для strict
+│   └── routing.json              # Категории roscomvpn-geosite / roscomvpn-geoip
+├── lists/
+│   ├── comfort-allow.txt         # Белый список comfort (1 домен на строку)
+│   ├── comfort-deny.txt          # Доп. блокировки comfort
+│   ├── strict-allow.txt          # Защитный белый список strict (auth/captcha/банки)
+│   ├── strict-ru-telemetry.txt   # Курируемая RU/СНГ-телеметрия и счётчики для strict
+│   ├── strict-deny.txt           # Доп. блокировки strict
+│   ├── user-direct-extra.txt     # Доп. домены/CIDR в user-direct
+│   ├── user-direct-exclude.txt   # Исключения из user-direct
+│   ├── server-block-extra.txt    # Доп. домены/CIDR в server-block
+│   └── server-block-exclude.txt  # Исключения из server-block
+├── scripts/
+│   ├── build.sh                  # Единый скрипт полной сборки
+│   ├── prepare_exclusions.py     # Генерация regex-исключений из allowlist
+│   ├── convert_dns.py            # Оптимизация и экспорт DNS-списков (5 форматов + TLD)
+│   └── build_routing.py          # Слияние .srs из roscomvpn, сжатие CIDR и компиляция
+└── docs/                         # Подробная документация
+```
