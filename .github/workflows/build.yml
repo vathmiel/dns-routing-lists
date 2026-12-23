@@ -71,10 +71,10 @@ jobs:
           PY
           )
           echo "Downloading ${URL}"
+          mkdir -p /tmp/sb-extract
           curl -fsSL "${URL}" -o /tmp/sing-box.tar.gz
-          tar -xzf /tmp/sing-box.tar.gz -C /tmp
-          SB_BIN=$(find /tmp -maxdepth 2 -type f -name sing-box | head -n 1)
-          sudo install -m 0755 "${SB_BIN}" /usr/local/bin/sing-box
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp/sb-extract --strip-components=1
+          sudo install -m 0755 /tmp/sb-extract/sing-box /usr/local/bin/sing-box
           sing-box version
 
       - name: Build all 4 lists
