@@ -7,6 +7,6 @@
     "build": "bash scripts/build.sh"
   },
   "dependencies": {
-    "@adguard/hostlist-compiler": "^1.0.59"
+    "@adguard/hostlist-compiler": "latest"
   }
 }
