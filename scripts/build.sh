@@ -99,10 +99,10 @@ lines = [
 for it in items:
     if it["type"] == "dns-blocklist":
         desc = f"{it['domains']:,} domains, {it['tlds']} TLDs, {it['allowlist_overrides']} allow overrides"
-        main_out = f"`dist/{it['name']}/adblock.txt`, `domains.txt`, `rpz.txt`, `sing-box.srs`"
+        main_out = f"`{it['name']}/adblock.txt`, `domains.txt`, `rpz.txt`, `sing-box.srs`"
     else:
         desc = f"{it['domain_suffix']:,} suffixes, {it['domain']:,} exact, {it['ip_cidr']:,} CIDRs"
-        main_out = f"`dist/{it['name']}/sing-box.srs`, `sing-box.json`, `domains.txt`, `ip_cidr.txt`"
+        main_out = f"`{it['name']}/sing-box.srs`, `sing-box.json`, `domains.txt`, `ip_cidr.txt`"
     lines.append(f"| **{it['name']}** | `{it['type']}` | {desc} | {main_out} |")
 
 (dist_dir / "MANIFEST.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

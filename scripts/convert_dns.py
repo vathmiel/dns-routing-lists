@@ -17,7 +17,10 @@ DOMAIN_RE = re.compile(
 # Matches pure DNS-level adblock rules like ||example.com^ or ||example.com^$important
 ADBLOCK_BLOCK_RE = re.compile(r"^\|\|([a-z0-9.-]+)\^(?:\$(?:important|all))?$", re.IGNORECASE)
 ADBLOCK_ALLOW_RE = re.compile(r"^@@\|\|([a-z0-9.-]+)\^", re.IGNORECASE)
-TLD_BLOCK_RE = re.compile(r"^\|\|([a-z0-9-]+)\^$", re.IGNORECASE)
+TLD_BLOCK_RE = re.compile(
+    r"^\|\|(?:\*\.)?([a-z0-9-]+)\^(?:\$denyallow=([a-z0-9.|_-]+))?$",
+    re.IGNORECASE,
+)
 
 
 def load_clean_domains(path: Path) -> set[str]:
@@ -73,6 +76,7 @@ def main() -> int:
     allow_domains = load_clean_domains(args.allowlist)
     blocked_domains: set[str] = set()
     blocked_tlds: set[str] = set()
+    tld_denyallow: dict[str, set[str]] = {}
     upstream_allows: set[str] = set()
 
     for raw in args.input.read_text(encoding="utf-8", errors="ignore").splitlines():
@@ -108,7 +112,13 @@ def main() -> int:
                     continue
                 m_tld = TLD_BLOCK_RE.match(tline)
                 if m_tld:
-                    blocked_tlds.add(m_tld.group(1))
+                    tld = m_tld.group(1).lower()
+                    blocked_tlds.add(tld)
+                    if m_tld.group(2):
+                        for da in m_tld.group(2).split("|"):
+                            da_clean = da.strip().lower().rstrip(".")
+                            if DOMAIN_RE.match(da_clean):
+                                tld_denyallow.setdefault(tld, set()).add(da_clean)
                 elif "." not in tline and re.match(r"^[a-z0-9-]{2,}$", tline):
                     blocked_tlds.add(tline)
         except Exception as exc:
@@ -148,7 +158,12 @@ def main() -> int:
         f"! Domains: {len(sorted_domains)} | TLDs: {len(safe_blocked_tlds)} | Allowlist overrides: {len(sorted_allows)}",
         "!",
     ]
-    adblock_lines.extend(f"||{tld}^" for tld in safe_blocked_tlds)
+    for tld in safe_blocked_tlds:
+        da_list = sorted(tld_denyallow.get(tld, set()))
+        if da_list:
+            adblock_lines.append(f"||*.{tld}^$denyallow={'|'.join(da_list)}")
+        else:
+            adblock_lines.append(f"||*.{tld}^")
     adblock_lines.extend(f"||{d}^" for d in sorted_domains)
     if sorted_allows:
         adblock_lines.append("! --- Protected Allowlist Overrides ---")
@@ -181,7 +196,10 @@ def main() -> int:
         f"@ IN SOA localhost. root.localhost. ({serial} 3600 900 604800 300)",
         "  IN NS localhost.",
     ]
-    for d in sorted_allows:
+    rpz_allows = set(sorted_allows)
+    for tld in safe_blocked_tlds:
+        rpz_allows |= tld_denyallow.get(tld, set())
+    for d in sorted(rpz_allows):
         rpz_lines.append(f"{d} CNAME rpz-passthru.")
         rpz_lines.append(f"*.{d} CNAME rpz-passthru.")
     for tld in safe_blocked_tlds:
