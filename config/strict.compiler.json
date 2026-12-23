@@ -7,43 +7,43 @@
       "name": "HaGeZi Multi Pro++",
       "source": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
       "type": "adblock",
-      "transformations": ["RemoveComments", "Validate"]
+      "transformations": ["RemoveComments"]
     },
     {
       "name": "HaGeZi Threat Intelligence Feeds (Full)",
       "source": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.txt",
       "type": "adblock",
-      "transformations": ["RemoveComments", "Validate"]
+      "transformations": ["RemoveComments"]
     },
     {
       "name": "HaGeZi Badware Hoster",
       "source": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/hoster.txt",
       "type": "adblock",
-      "transformations": ["RemoveComments", "Validate"]
+      "transformations": ["RemoveComments"]
     },
     {
       "name": "AdGuard DNS Filter",
       "source": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
       "type": "adblock",
-      "transformations": ["RemoveComments", "Validate"]
+      "transformations": ["RemoveComments"]
     },
     {
       "name": "AdGuard Russian Filter (DNS-safe domain slice)",
       "source": "https://filters.adtidy.org/extension/ublock/filters/1_optimized.txt",
       "type": "adblock",
-      "transformations": ["RemoveComments", "Validate"]
+      "transformations": ["RemoveComments"]
     },
     {
       "name": "Custom RU/CIS Telemetry & Trackers",
       "source": "lists/strict-ru-telemetry.txt",
       "type": "adblock",
-      "transformations": ["RemoveComments", "Validate"]
+      "transformations": ["RemoveComments"]
     },
     {
       "name": "Custom Strict Denylist",
       "source": "lists/strict-deny.txt",
       "type": "adblock",
-      "transformations": ["RemoveComments", "Validate"]
+      "transformations": ["RemoveComments"]
     }
   ],
   "transformations": [

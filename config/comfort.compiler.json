@@ -7,25 +7,25 @@
       "name": "OISD Big",
       "source": "https://big.oisd.nl/",
       "type": "adblock",
-      "transformations": ["RemoveComments", "Validate"]
+      "transformations": ["RemoveComments"]
     },
     {
       "name": "AdGuard DNS Filter",
       "source": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
       "type": "adblock",
-      "transformations": ["RemoveComments", "Validate"]
+      "transformations": ["RemoveComments"]
     },
     {
       "name": "HaGeZi Threat Intelligence Feeds (Medium)",
       "source": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.medium.txt",
       "type": "adblock",
-      "transformations": ["RemoveComments", "Validate"]
+      "transformations": ["RemoveComments"]
     },
     {
       "name": "Custom Comfort Denylist",
       "source": "lists/comfort-deny.txt",
       "type": "adblock",
-      "transformations": ["RemoveComments", "Validate"]
+      "transformations": ["RemoveComments"]
     }
   ],
   "transformations": [

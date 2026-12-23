@@ -26,7 +26,7 @@ fi
 echo "==> 1/4 Preparing allowlists & exclusions"
 python3 "${ROOT_DIR}/scripts/prepare_exclusions.py" \
   --local "${ROOT_DIR}/lists/comfort-allow.txt" \
-  --remote-url "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/domains/whitelist-referral.txt" \
+  --remote-url "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/whitelist-referral.txt" \
   --out-exclusions "${BUILD_DIR}/comfort-exclusions.generated.txt" \
   --out-clean "${BUILD_DIR}/comfort-allow.clean.txt"
 
