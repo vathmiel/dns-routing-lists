@@ -22,7 +22,7 @@ flowchart TD
 
     K["roscomvpn-geosite/*.srs<br/>roscomvpn-geoip/*.srs"] --> L["scripts/build_routing.py<br/>(decompile -> merge -> collapse)"]
     M["lists/*-extra.txt & *-exclude.txt"] --> L
-    L --> N["dist/user-direct/* & dist/server-block/*<br/>sing-box.srs, sing-box.json, domains.txt, ip_cidr.txt"]
+    L --> N["dist/user-proxy, user-direct, server-block, server-warp<br/>sing-box.srs, sing-box.json, domains.txt, ip_cidr.txt"]
 
     J --> O["dist/MANIFEST.md & dist/stats.json"]
     N --> O
@@ -61,7 +61,7 @@ flowchart TD
 
 ---
 
-## 3. Этапы сборки списков маршрутизации (`user-direct` и `server-block`)
+## 3. Этапы сборки списков маршрутизации (`user-proxy`, `user-direct`, `server-block`, `server-warp`)
 
 Скрипт [`scripts/build_routing.py`](../scripts/build_routing.py) строит единые оптимизированные рулсеты из модульных `.srs`-файлов экосистемы [`hydraponique/roscomvpn-routing`](https://github.com/hydraponique/roscomvpn-routing):
 

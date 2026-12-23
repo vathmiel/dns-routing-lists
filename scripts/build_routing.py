@@ -228,7 +228,11 @@ def build_target(
         if d not in excluded_domains and not is_covered_by_suffix(d, suffixes)
     }
 
-    keywords = sorted(buckets["domain_keyword"] - exclude["domain_keyword"])
+    keywords = sorted(
+        k
+        for k in (buckets["domain_keyword"] - exclude["domain_keyword"])
+        if k.lower().strip(".") not in excluded_domains
+    )
     regexes = sorted(buckets["domain_regex"] - exclude["domain_regex"])
     cidrs = collapse_cidrs(buckets["ip_cidr"], exclude["ip_cidr"])
 

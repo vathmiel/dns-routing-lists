@@ -1,0 +1,5 @@
+# Domains to EXCLUDE from `server-warp` (let them go direct from your VPS IP instead of WARP).
+# Useful if a specific streaming/SaaS service works better on your VPS IP than on Cloudflare WARP.
+# Example:
+#   netflix.com
+#   spotify.com

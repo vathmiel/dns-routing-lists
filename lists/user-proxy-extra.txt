@@ -1,0 +1,37 @@
+# Extra domains/CIDRs forced through `proxy` ABOVE `user-direct` on client.
+# Covers popular blocked/geo-restricted services missing from roscomvpn-geosite.
+
+# --- Discord ---
+discord.com
+discord.gg
+discordapp.com
+discordapp.net
+discord.media
+discordcdn.com
+discordstatus.com
+
+# --- Meta (Instagram, Facebook, Threads, WhatsApp) ---
+instagram.com
+cdninstagram.com
+facebook.com
+fbcdn.net
+fb.com
+threads.net
+whatsapp.com
+whatsapp.net
+
+# --- X / Twitter ---
+x.com
+twitter.com
+twimg.com
+t.co
+
+# --- AI & Dev tools ---
+cursor.com
+cursor.sh
+perplexity.ai
+figma.com
+linkedin.com
+huggingface.co
+docker.com
+vercel.com

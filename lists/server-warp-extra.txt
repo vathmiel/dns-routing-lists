@@ -1,0 +1,11 @@
+# Extra domains routed through Cloudflare WARP on the foreign VPS
+# (AI platforms & dev SaaS sensitive to datacenter ASN/IP blocks).
+
+cursor.com
+cursor.sh
+perplexity.ai
+figma.com
+linkedin.com
+huggingface.co
+docker.com
+vercel.com

@@ -1,6 +1,6 @@
 # Справочник списков и форматов
 
-Проект генерирует **4 независимых списка**, разделяя ответственность между DNS-резолвером (`comfort`, `strict`) и сетевым роутингом `sing-box` (`user-direct`, `server-block`).
+Проект генерирует **6 независимых списков**, разделяя ответственность между DNS-резолвером (`comfort`, `strict`), клиентской маршрутизацией (`user-proxy`, `user-direct`) и серверным `sing-box` (`server-block`, `server-warp`).
 
 ---
 
@@ -42,7 +42,23 @@
 
 ---
 
-## 3. `user-direct` — клиентская маршрутизация (`direct`)
+## 3. `user-proxy` — клиентский приоритетный обход (`proxy`, ставить ВЫШЕ `user-direct`)
+
+В инвертированной схеме (`user-direct` → `direct`, `final` → `proxy`) правило `user-proxy` ставится **до `user-direct`** и решает реальные конфликты маршрутизации:
+* **YouTube (GGC):** российские кэш-серверы Google попадают в `geoip:direct` внутри `user-direct` — `user-proxy` перехватывает их раньше и не даёт видеопотокам уйти в `direct` под ТСПУ.
+* **Microsoft Copilot / Designer / Xbox:** в `user-direct` входит `microsoft.srs`, поэтому без `user-proxy` выше него Copilot и Xbox получают гео-блок.
+* **Habr / 4PDA:** выведены из-под ограничений для RU IP раньше `geoip:direct`.
+* **Twitch Ads:** `twitch-ads` гарантированно уходит в `proxy` для 1080p+ без рекламы.
+
+| Источник | Содержимое |
+| :--- | :--- |
+| `roscomvpn-geosite` | `youtube`, `telegram`, `github`, `google-play`, `twitch-ads`, `category-geoblock-ru`, `google-deepmind` |
+| [`lists/user-proxy-extra.txt`](../lists/user-proxy-extra.txt) | Сервисы, которых нет в `roscomvpn-geosite`: **Discord**, **Meta** (Instagram, Facebook, Threads, WhatsApp), **X/Twitter**, **Cursor**, **Perplexity**, **Figma**, **Docker Hub** (`docker.com`), **HuggingFace**, **LinkedIn**, **Vercel** |
+| [`lists/user-proxy-exclude.txt`](../lists/user-proxy-exclude.txt) | Исключения из `user-proxy` |
+
+---
+
+## 4. `user-direct` — клиентская маршрутизация (`direct`)
 
 Собран на основе [`hydraponique/roscomvpn-routing`](https://github.com/hydraponique/roscomvpn-routing) (`roscomvpn-geosite` + `roscomvpn-geoip`). Предназначен для **клиентского `sing-box` (или роутера в РФ/РБ)**: отправляет локальный и чувствительный к пингу/гео трафик напрямую мимо зарубежного VPN.
 
@@ -62,7 +78,7 @@
 
 ---
 
-## 4. `server-block` — серверная защита VPS (`reject` / `drop`)
+## 5. `server-block` — серверная защита VPS (`reject` / `drop`)
 
 Предназначен для **серверного `sing-box` на зарубежном VPS**.
 
@@ -74,15 +90,27 @@
 
 ---
 
-## 5. Выходные форматы в ветке `dist`
+## 6. `server-warp` — выборочный Cloudflare WARP на зарубежном VPS
+
+Предназначен **только** для сервисов, чувствительных к датацентровым IP (403, капчи, блокировка ASN) — при этом тяжёлые потоки (YouTube, Telegram, Instagram, Discord) **не попадают в WARP** и идут напрямую через быстрый канал VPS.
+
+| Источник | Содержимое |
+| :--- | :--- |
+| `roscomvpn-geosite` | `category-geoblock-ru` (OpenAI/ChatGPT, Claude, Grok, Windsurf, Manus, Meta AI, ElevenLabs, Copilot, JetBrains, Adobe, Canva, Notion, DeepL, Netflix, Spotify, Tidal, Reddit, TikTok, ProtonMail, Tailscale, Xbox, 4PDA, Habr и др.) + `google-deepmind` (Gemini, AI Studio, NotebookLM, Jules, Labs, Antigravity) |
+| [`lists/server-warp-extra.txt`](../lists/server-warp-extra.txt) | `cursor.com`, `cursor.sh`, `perplexity.ai`, `figma.com`, `linkedin.com`, `huggingface.co`, `docker.com`, `vercel.com` |
+| [`lists/server-warp-exclude.txt`](../lists/server-warp-exclude.txt) | Домены, которые лучше пускать напрямую с IP VPS вместо WARP (например, если какой-то стриминг ругается на IP Cloudflare) |
+
+---
+
+## 7. Выходные форматы в ветке `dist`
 
 | Файл | Списки | Содержимое и совместимость |
 | :--- | :--- | :--- |
 | `adblock.txt` | `comfort`, `strict` | Синтаксис AdBlock (`\|\|domain^`, `\|\|*.tld^$denyallow=...`, `@@\|\|allow^`). Лучший формат для **AdGuard Home**, **Pi-hole v6**, **Blocky** |
-| `domains.txt` | все 4 | Плоский список чистых доменов (1 на строку). Для **SmartDNS**, **Technitium**, **dnsmasq** / скриптов роутеров |
+| `domains.txt` | все 6 | Плоский список чистых доменов (1 на строку). Для **SmartDNS**, **Technitium**, **dnsmasq** / скриптов роутеров |
 | `hosts.txt` | `comfort`, `strict` | Классический `0.0.0.0 domain` для legacy-резолверов и ОС |
 | `rpz.txt` | `comfort`, `strict` | Response Policy Zone (`CNAME .` + `CNAME rpz-passthru.` для allowlist и `$denyallow`). Для **Unbound**, **BIND9**, **Knot**, **PowerDNS** |
-| `sing-box.srs` | все 4 | Бинарный rule-set (`version: 2`) для мгновенной загрузки в **sing-box** с минимальным расходом RAM |
-| `sing-box.json` | все 4 | Читаемый JSON-исходник rule-set |
-| `ip_cidr.txt` | `user-direct`, `server-block` | Схлопнутые IPv4/IPv6 CIDR (1 на строку) для **MikroTik**, **OpenWrt (`nftset`)**, **Keenetic** |
+| `sing-box.srs` | все 6 | Бинарный rule-set (`version: 2`) для мгновенной загрузки в **sing-box** с минимальным расходом RAM |
+| `sing-box.json` | все 6 | Читаемый JSON-исходник rule-set |
+| `ip_cidr.txt` | `user-proxy`, `user-direct`, `server-block`, `server-warp` | Схлопнутые IPv4/IPv6 CIDR (1 на строку) для **MikroTik**, **OpenWrt (`nftset`)**, **Keenetic** |
 | `MANIFEST.md` / `stats.json` | корень `dist` | Сводка с датой последнего обновления (UTC) и точным числом правил |

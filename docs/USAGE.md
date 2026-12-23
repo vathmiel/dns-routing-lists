@@ -108,10 +108,10 @@ address /domain-set:block-strict/#
 
 ---
 
-## 6. Серверный `sing-box` (зарубежный VPS)
+## 6. Серверный `sing-box` (зарубежный VPS + опциональный Cloudflare WARP)
 
 В серверном `sing-box` (v1.11 / v1.12+):
-* **`route`** использует `server-block` для защиты VPS от сканирования локальных портов и торрентов;
+* **`route`** использует `server-block` для защиты VPS (приватные сети + торренты) и опционально `server-warp` для выборочного вывода AI/капризных сервисов через нативный `wireguard` WARP (`mtu: 1280`);
 * **`dns`** маршрутизирует запросы вашего `auth_user` в `agh-strict` (`127.0.0.1:5351`), а всех остальных — в `agh-comfort` (`127.0.0.1:5352`).
 
 ```json
@@ -148,26 +148,45 @@ address /domain-set:block-strict/#
         "format": "binary",
         "url": "https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/server-block/sing-box.srs",
         "update_interval": "6h"
+      },
+      {
+        "tag": "server-warp",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/server-warp/sing-box.srs",
+        "update_interval": "6h"
       }
     ],
     "rules": [
       { "action": "sniff" },
       { "protocol": ["bittorrent"], "action": "reject" },
-      { "rule_set": ["server-block"], "action": "reject" }
+      { "rule_set": ["server-block"], "action": "reject" },
+      { "rule_set": ["server-warp"], "outbound": "warp" }
     ],
     "final": "direct"
   }
 }
 ```
+> Если WARP на сервере пока не подключён — просто уберите `server-warp` из `rule_set` и `rules`, остальной конфиг останется неизменным. При подключении WARP через `wireguard` outbound обязательно указывайте `"mtu": 1280`.
 
 ---
 
 ## 7. Клиентский `sing-box` (ПК / телефон / роутер в РФ)
 
+Обратите внимание на порядок правил: **`user-proxy` строго выше `user-direct`** (чтобы YouTube GGC, Copilot/Xbox, Habr/4PDA и Twitch-ads не перехватывались в `direct`):
+
 ```json
 {
   "route": {
     "rule_set": [
+      {
+        "tag": "user-proxy",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/vathmiel/dns-routing-lists/dist/user-proxy/sing-box.srs",
+        "download_detour": "proxy",
+        "update_interval": "6h"
+      },
       {
         "tag": "user-direct",
         "type": "remote",
@@ -180,6 +199,7 @@ address /domain-set:block-strict/#
     "rules": [
       { "action": "sniff" },
       { "ip_is_private": true, "outbound": "direct" },
+      { "rule_set": ["user-proxy"], "outbound": "proxy" },
       { "rule_set": ["user-direct"], "outbound": "direct" }
     ],
     "final": "proxy"

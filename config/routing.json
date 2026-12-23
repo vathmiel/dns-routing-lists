@@ -8,6 +8,21 @@
     "https://raw.githubusercontent.com/hydraponique/roscomvpn-geoip/release/sing-box"
   ],
   "targets": {
+    "user-proxy": {
+      "description": "Client-side priority proxy list (place ABOVE user-direct: YouTube GGC, TG, GitHub, AI, Copilot, Discord, Meta, X, Twitch-ads)",
+      "geosite": [
+        "youtube",
+        "telegram",
+        "github",
+        "google-play",
+        "twitch-ads",
+        "category-geoblock-ru",
+        "google-deepmind"
+      ],
+      "geoip": [],
+      "extra_file": "lists/user-proxy-extra.txt",
+      "exclude_file": "lists/user-proxy-exclude.txt"
+    },
     "user-direct": {
       "description": "Client-side direct routing list (RU/BY services, push notifications, games) based on hydraponique/roscomvpn-routing",
       "geosite": [
@@ -41,6 +56,16 @@
       ],
       "extra_file": "lists/server-block-extra.txt",
       "exclude_file": "lists/server-block-exclude.txt"
+    },
+    "server-warp": {
+      "description": "Server-side selective Cloudflare WARP list (AI platforms, geo-restricted SaaS & streaming sensitive to datacenter IPs)",
+      "geosite": [
+        "category-geoblock-ru",
+        "google-deepmind"
+      ],
+      "geoip": [],
+      "extra_file": "lists/server-warp-extra.txt",
+      "exclude_file": "lists/server-warp-exclude.txt"
     }
   }
 }

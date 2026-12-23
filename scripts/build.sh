@@ -59,7 +59,7 @@ for profile in comfort strict; do
     "${DIST_DIR}/${profile}/sing-box.json"
 done
 
-echo "==> 3/4 Building routing rule-sets (user-direct & server-block)"
+echo "==> 3/4 Building routing rule-sets (user-proxy, user-direct, server-block, server-warp)"
 python3 "${ROOT_DIR}/scripts/build_routing.py" \
   --config "${ROOT_DIR}/config/routing.json" \
   --repo-root "${ROOT_DIR}" \
@@ -77,7 +77,7 @@ from pathlib import Path
 
 stats_dir = Path(sys.argv[1])
 dist_dir = Path(sys.argv[2])
-order = ["comfort", "strict", "user-direct", "server-block"]
+order = ["comfort", "strict", "user-proxy", "user-direct", "server-block", "server-warp"]
 items = []
 for name in order:
     p = stats_dir / f"{name}.json"

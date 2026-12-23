@@ -48,8 +48,12 @@ cdn.bank-example.ru
 Доступные файлы в `hagezi/dns-blocklists/main/adblock/`:
 `native.winoffice.txt`, `native.apple.txt`, `native.samsung.txt`, `native.xiaomi.txt`, `native.huawei.txt`, `native.lgwebos.txt`, `native.amazon.txt`, `native.roku.txt`, `native.oppo-realme.txt`, `native.vivo.txt`, `native.tiktok.txt`.
 
-### Изменить маршрутизацию (`user-direct` / `server-block`)
-* **Добавить/убрать отдельные домены или подсети:** правьте [`lists/user-direct-extra.txt`](../lists/user-direct-extra.txt), [`lists/user-direct-exclude.txt`](../lists/user-direct-exclude.txt), [`lists/server-block-extra.txt`](../lists/server-block-extra.txt), [`lists/server-block-exclude.txt`](../lists/server-block-exclude.txt).
+### Изменить маршрутизацию (`user-proxy` / `user-direct` / `server-block` / `server-warp`)
+* **Добавить/убрать отдельные домены или подсети:** правьте соответствующие пары файлов в `lists/`:
+  * [`lists/user-proxy-extra.txt`](../lists/user-proxy-extra.txt) / [`lists/user-proxy-exclude.txt`](../lists/user-proxy-exclude.txt)
+  * [`lists/user-direct-extra.txt`](../lists/user-direct-extra.txt) / [`lists/user-direct-exclude.txt`](../lists/user-direct-exclude.txt)
+  * [`lists/server-block-extra.txt`](../lists/server-block-extra.txt) / [`lists/server-block-exclude.txt`](../lists/server-block-exclude.txt)
+  * [`lists/server-warp-extra.txt`](../lists/server-warp-extra.txt) / [`lists/server-warp-exclude.txt`](../lists/server-warp-exclude.txt) *(если какой-то сервис работает лучше напрямую с IP VPS, чем через Cloudflare WARP — просто допишите его домен в `server-warp-exclude.txt`)*
 
   Поддерживаемый синтаксис:
   ```text
