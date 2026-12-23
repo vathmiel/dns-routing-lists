@@ -1,0 +1,19 @@
+# One domain per line. Comments start with # or !
+# Protected "do not break" domains for `strict` (auth, OAuth, captchas, core RU/CIS portals).
+
+# Yandex Auth & Captcha
+passport.yandex.ru
+id.yandex.ru
+oauth.yandex.ru
+sso.yandex.ru
+smartcaptcha.yandexcloud.net
+captcha-api.yandex.ru
+
+# VK / Mail Auth
+id.vk.com
+login.vk.com
+oauth.vk.com
+
+# Government & Core Services
+esia.gosuslugi.ru
+gu-st.ru

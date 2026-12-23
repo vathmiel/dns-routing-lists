@@ -1,0 +1,56 @@
+# Curated RU/CIS ads, trackers, counters & ecosystem telemetry for `strict` ONLY.
+# Syntax: Adblock ||domain^ (matches domain and all its subdomains).
+
+# --- Yandex Ads, Metrika & AppMetrica Telemetry ---
+||an.yandex.ru^
+||yandexadexchange.net^
+||awaps.yandex.ru^
+||mc.yandex.ru^
+||mc.yandex.com^
+||mc.webvisor.org^
+||appmetrica.yandex.ru^
+||appmetrica.yandex.com^
+||appmetrica.yandex.net^
+||startup.mobile.yandex.net^
+||log.strm.yandex.ru^
+||surveys.yandex.ru^
+||metrics.yandex.ru^
+||bs.yandex.ru^
+||adstat.yandex.ru^
+||yabs.yandex.ru^
+
+# --- VK / Mail.ru / myTarget Ads & Telemetry ---
+||ads.vk.com^
+||stats.vk-portal.net^
+||telemetry.vk.com^
+||top-fwz1.mail.ru^
+||top.mail.ru^
+||ad.mail.ru^
+||r.mail.ru^
+||rs.mail.ru^
+||target.my.com^
+||tracker-api.my.com^
+
+# --- Sber Ads & Clickstream Telemetry ---
+||sberads.ru^
+||ads.sber.ru^
+||clickstream.sberbank.ru^
+
+# --- RU/CIS Counters, RTB & Teaser Networks ---
+||counter.yadro.ru^
+||tns-counter.ru^
+||counter.rambler.ru^
+||top100.rambler.ru^
+||dsp.rambler.ru^
+||banners.adfox.ru^
+||adriver.ru^
+||betweendigital.com^
+||buzzoola.com^
+||nativeroll.tv^
+||relap.io^
+||soloway.ru^
+||rutarget.ru^
+||smi2.ru^
+||directadvert.ru^
+||lentainform.com^
+||mgid.com^

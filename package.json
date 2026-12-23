@@ -1,0 +1,12 @@
+{
+  "name": "dns-routing-lists",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auto-updated DNS blocklists (comfort, strict) and sing-box routing rule-sets (user-direct, server-block).",
+  "scripts": {
+    "build": "bash scripts/build.sh"
+  },
+  "dependencies": {
+    "@adguard/hostlist-compiler": "^1.0.59"
+  }
+}

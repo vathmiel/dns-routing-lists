@@ -1,0 +1,3 @@
+# Custom additional domains to block in `strict` (Adblock syntax: ||example.com^ or plain domains).
+# Example (uncomment if you don't use Yandex search click redirects):
+# ||clck.yandex.ru^

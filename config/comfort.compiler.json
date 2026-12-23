@@ -1,0 +1,43 @@
+{
+  "name": "DNS Comfort Blocklist (Global + RU/CIS, low FP)",
+  "description": "Low-false-positive DNS blocklist for VPN users: OISD Big + AdGuard DNS Filter + HaGeZi TIF Medium.",
+  "license": "MIT",
+  "sources": [
+    {
+      "name": "OISD Big",
+      "source": "https://big.oisd.nl/",
+      "type": "adblock",
+      "transformations": ["RemoveComments", "Validate"]
+    },
+    {
+      "name": "AdGuard DNS Filter",
+      "source": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+      "type": "adblock",
+      "transformations": ["RemoveComments", "Validate"]
+    },
+    {
+      "name": "HaGeZi Threat Intelligence Feeds (Medium)",
+      "source": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.medium.txt",
+      "type": "adblock",
+      "transformations": ["RemoveComments", "Validate"]
+    },
+    {
+      "name": "Custom Comfort Denylist",
+      "source": "lists/comfort-deny.txt",
+      "type": "adblock",
+      "transformations": ["RemoveComments", "Validate"]
+    }
+  ],
+  "transformations": [
+    "RemoveComments",
+    "Validate",
+    "Deduplicate",
+    "Compress",
+    "TrimLines",
+    "RemoveEmptyLines",
+    "InsertFinalNewLine"
+  ],
+  "exclusions_sources": [
+    ".build/comfort-exclusions.generated.txt"
+  ]
+}

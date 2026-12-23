@@ -1,0 +1,61 @@
+{
+  "name": "DNS Strict Blocklist (Global + Strong RU/CIS + Security)",
+  "description": "Aggressive DNS blocklist: HaGeZi Multi Pro++ + TIF Full + Badware Hoster + Spam TLDs + AdGuard DNS + validated AdGuard Russian + custom RU telemetry.",
+  "license": "MIT",
+  "sources": [
+    {
+      "name": "HaGeZi Multi Pro++",
+      "source": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
+      "type": "adblock",
+      "transformations": ["RemoveComments", "Validate"]
+    },
+    {
+      "name": "HaGeZi Threat Intelligence Feeds (Full)",
+      "source": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.txt",
+      "type": "adblock",
+      "transformations": ["RemoveComments", "Validate"]
+    },
+    {
+      "name": "HaGeZi Badware Hoster",
+      "source": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/hoster.txt",
+      "type": "adblock",
+      "transformations": ["RemoveComments", "Validate"]
+    },
+    {
+      "name": "AdGuard DNS Filter",
+      "source": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+      "type": "adblock",
+      "transformations": ["RemoveComments", "Validate"]
+    },
+    {
+      "name": "AdGuard Russian Filter (DNS-safe domain slice)",
+      "source": "https://filters.adtidy.org/extension/ublock/filters/1_optimized.txt",
+      "type": "adblock",
+      "transformations": ["RemoveComments", "Validate"]
+    },
+    {
+      "name": "Custom RU/CIS Telemetry & Trackers",
+      "source": "lists/strict-ru-telemetry.txt",
+      "type": "adblock",
+      "transformations": ["RemoveComments", "Validate"]
+    },
+    {
+      "name": "Custom Strict Denylist",
+      "source": "lists/strict-deny.txt",
+      "type": "adblock",
+      "transformations": ["RemoveComments", "Validate"]
+    }
+  ],
+  "transformations": [
+    "RemoveComments",
+    "Validate",
+    "Deduplicate",
+    "Compress",
+    "TrimLines",
+    "RemoveEmptyLines",
+    "InsertFinalNewLine"
+  ],
+  "exclusions_sources": [
+    ".build/strict-exclusions.generated.txt"
+  ]
+}

@@ -1,0 +1,4 @@
+# Domains or IP CIDRs to EXCLUDE from `user-direct` (force them to fall through to proxy).
+# Example:
+#   example.ru
+#   198.51.100.0/24

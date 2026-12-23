@@ -1,0 +1,45 @@
+{
+  "geosite_base_urls": [
+    "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/sing-box",
+    "https://raw.githubusercontent.com/hydraponique/roscomvpn-geosite/release/sing-box"
+  ],
+  "geoip_base_urls": [
+    "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/sing-box",
+    "https://raw.githubusercontent.com/hydraponique/roscomvpn-geoip/release/sing-box"
+  ],
+  "targets": {
+    "user-direct": {
+      "description": "Client-side direct routing list (RU/BY services, push notifications, games) based on hydraponique/roscomvpn-routing",
+      "geosite": [
+        "whitelist",
+        "category-ru",
+        "apple",
+        "microsoft",
+        "pinterest",
+        "steam",
+        "epic-games",
+        "riot",
+        "escapefromtarkov",
+        "faceit"
+      ],
+      "geoip": [
+        "whitelist",
+        "direct"
+      ],
+      "extra_file": "lists/user-direct-extra.txt",
+      "exclude_file": "lists/user-direct-exclude.txt"
+    },
+    "server-block": {
+      "description": "Server-side drop/reject protection list (private networks + torrent/DHT) based on hydraponique/roscomvpn-routing",
+      "geosite": [
+        "private",
+        "torrent"
+      ],
+      "geoip": [
+        "private"
+      ],
+      "extra_file": "lists/server-block-extra.txt",
+      "exclude_file": "lists/server-block-exclude.txt"
+    }
+  }
+}

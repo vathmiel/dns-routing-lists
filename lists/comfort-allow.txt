@@ -1,0 +1,16 @@
+# One domain per line. Comments start with # or !
+# Domains listed here (and their subdomains unless exact-matched) will NEVER be blocked in `comfort`.
+# HaGeZi Referral Allowlist is also automatically merged into comfort exclusions during build.
+
+# Critical RU/CIS authentication, captcha & core portals
+passport.yandex.ru
+id.yandex.ru
+oauth.yandex.ru
+sso.yandex.ru
+smartcaptcha.yandexcloud.net
+captcha-api.yandex.ru
+id.vk.com
+login.vk.com
+oauth.vk.com
+esia.gosuslugi.ru
+gu-st.ru

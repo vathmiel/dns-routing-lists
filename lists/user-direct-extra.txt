@@ -1,0 +1,6 @@
+# Extra domains or IP CIDRs to include in `user-direct`.
+# Supported formats (one entry per line):
+#   example.com              -> domain_suffix (matches example.com and *.example.com)
+#   full:exact.example.com   -> exact domain match
+#   keyword:fragment         -> domain_keyword
+#   192.0.2.0/24             -> ip_cidr (IPv4 or IPv6)

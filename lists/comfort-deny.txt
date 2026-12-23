@@ -1,0 +1,2 @@
+# Custom additional domains to block in `comfort` (Adblock syntax: ||example.com^ or plain domains).
+# Keep this minimal to preserve zero false positives for VPN users.

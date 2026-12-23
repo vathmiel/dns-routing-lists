@@ -1,0 +1,6 @@
+# Extra domains or IP CIDRs to include in `server-block` (dropped/rejected on the VPN server).
+# Supported formats:
+#   example.com              -> domain_suffix
+#   full:exact.example.com   -> exact domain match
+#   keyword:fragment         -> domain_keyword
+#   203.0.113.0/24           -> ip_cidr (IPv4 or IPv6)
