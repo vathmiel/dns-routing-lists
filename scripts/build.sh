@@ -68,7 +68,13 @@ python3 "${ROOT_DIR}/scripts/build_routing.py" \
   --stats-dir "${STATS_DIR}" \
   --sing-box "${SING_BOX_BIN}"
 
-echo "==> 4/4 Generating dist/stats.json and dist/MANIFEST.md"
+echo "==> 4/5 Building unified client artifacts (ru-ads, Happ .dat, Mihomo)"
+python3 "${ROOT_DIR}/scripts/build_client_artifacts.py" \
+  --dist-dir "${DIST_DIR}" \
+  --stats-dir "${STATS_DIR}" \
+  --sing-box "${SING_BOX_BIN}"
+
+echo "==> 5/5 Generating dist/stats.json and dist/MANIFEST.md"
 python3 - "${STATS_DIR}" "${DIST_DIR}" <<'PY'
 import datetime as dt
 import json
@@ -77,7 +83,7 @@ from pathlib import Path
 
 stats_dir = Path(sys.argv[1])
 dist_dir = Path(sys.argv[2])
-order = ["comfort", "strict", "user-proxy", "user-direct", "server-block", "server-warp"]
+order = ["comfort", "strict", "ru-ads", "user-proxy", "user-direct", "server-block", "server-warp"]
 items = []
 for name in order:
     p = stats_dir / f"{name}.json"
