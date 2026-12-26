@@ -4,3 +4,14 @@
 #   full:exact.example.com   -> exact domain match
 #   keyword:fragment         -> domain_keyword
 #   192.0.2.0/24             -> ip_cidr (IPv4 or IPv6)
+
+# RU TLDs and major Russian CDN domains (direct via DomesticDNS;
+# proxy exceptions stay in user-proxy-extra.txt with higher priority)
+ru
+su
+xn--p1ai
+selcdn.net
+selcdn.cloud
+trbcdn.net
+wbstatic.net
+ozonusercontent.com
