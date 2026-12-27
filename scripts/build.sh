@@ -23,43 +23,32 @@ else
   HOSTLIST_CMD=("npx" "--yes" "@adguard/hostlist-compiler")
 fi
 
-echo "==> 1/4 Preparing allowlists & exclusions"
+echo "==> 1/5 Preparing allowlists & exclusions"
 python3 "${ROOT_DIR}/scripts/prepare_exclusions.py" \
   --local "${ROOT_DIR}/lists/comfort-allow.txt" \
   --remote-url "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/whitelist-referral.txt" \
   --out-exclusions "${BUILD_DIR}/comfort-exclusions.generated.txt" \
   --out-clean "${BUILD_DIR}/comfort-allow.clean.txt"
 
-python3 "${ROOT_DIR}/scripts/prepare_exclusions.py" \
-  --local "${ROOT_DIR}/lists/strict-allow.txt" \
-  --out-exclusions "${BUILD_DIR}/strict-exclusions.generated.txt" \
-  --out-clean "${BUILD_DIR}/strict-allow.clean.txt"
-
-echo "==> 2/4 Compiling DNS blocklists (comfort & strict)"
-for profile in comfort strict; do
+echo "==> 2/5 Compiling DNS blocklist (comfort)"
+for profile in comfort; do
   "${HOSTLIST_CMD[@]}" \
     -c "${ROOT_DIR}/config/${profile}.compiler.json" \
     -o "${BUILD_DIR}/${profile}.adblock.raw.txt"
-
-  EXTRA_ARGS=()
-  if [[ "${profile}" == "strict" ]]; then
-    EXTRA_ARGS+=(--tlds-url "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/spam-tlds.txt")
-  fi
 
   python3 "${ROOT_DIR}/scripts/convert_dns.py" \
     --name "${profile}" \
     --input "${BUILD_DIR}/${profile}.adblock.raw.txt" \
     --allowlist "${BUILD_DIR}/${profile}-allow.clean.txt" \
     --out-dir "${DIST_DIR}/${profile}" \
-    --stats-out "${STATS_DIR}/${profile}.json" \
-    ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}
+    --stats-out "${STATS_DIR}/${profile}.json"
 
   "${SING_BOX_BIN}" rule-set compile \
     --output "${DIST_DIR}/${profile}/sing-box.srs" \
     "${DIST_DIR}/${profile}/sing-box.json"
 done
 
-echo "==> 3/4 Building routing rule-sets (user-proxy, user-direct, server-block, server-warp)"
+echo "==> 3/5 Building routing rule-sets (user-proxy, user-direct, server-block, server-warp)"
 python3 "${ROOT_DIR}/scripts/build_routing.py" \
   --config "${ROOT_DIR}/config/routing.json" \
   --repo-root "${ROOT_DIR}" \
@@ -83,7 +72,7 @@ from pathlib import Path
 
 stats_dir = Path(sys.argv[1])
 dist_dir = Path(sys.argv[2])
-order = ["comfort", "strict", "ru-ads", "user-proxy", "user-direct", "server-block", "server-warp"]
+order = ["comfort", "ru-ads", "user-proxy", "user-direct", "server-block", "server-warp"]
 items = []
 for name in order:
     p = stats_dir / f"{name}.json"

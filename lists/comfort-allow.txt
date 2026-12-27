@@ -14,3 +14,6 @@ login.vk.com
 oauth.vk.com
 esia.gosuslugi.ru
 gu-st.ru
+
+# Shared legitimate CDNs (prevent false positives)
+d33wubrfki0l68.cloudfront.net
