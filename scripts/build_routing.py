@@ -8,35 +8,9 @@ import datetime as dt
 import ipaddress
 import json
 import subprocess
-import sys
-import time
-import urllib.request
 from pathlib import Path
 
-
-def download_with_fallback(urls: list[str], dest: Path, retries: int = 3) -> None:
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    last_err: Exception | None = None
-    for url in urls:
-        for attempt in range(1, retries + 1):
-            try:
-                req = urllib.request.Request(
-                    url, headers={"User-Agent": "dns-routing-lists-builder/1.0"}
-                )
-                with urllib.request.urlopen(req, timeout=30) as resp:
-                    data = resp.read()
-                if not data:
-                    raise ValueError("empty response body")
-                dest.write_bytes(data)
-                return
-            except Exception as exc:
-                last_err = exc
-                print(
-                    f"[routing] WARN attempt {attempt}/{retries} failed for {url}: {exc}",
-                    file=sys.stderr,
-                )
-                time.sleep(attempt)
-    raise RuntimeError(f"Failed to download {dest.name} from all mirrors: {last_err}")
+from download import download
 
 
 def decompile_srs(sing_box_bin: str, srs_path: Path, json_path: Path) -> dict:
@@ -188,7 +162,7 @@ def build_target(
         srs_path = target_work / f"geosite-{cat}.srs"
         json_path = target_work / f"geosite-{cat}.json"
         urls = [f"{base}/{cat}.srs" for base in geosite_bases]
-        download_with_fallback(urls, srs_path)
+        srs_path.write_bytes(download(urls))
         data = decompile_srs(sing_box_bin, srs_path, json_path)
         collect_rules(data, buckets)
         print(f"[{name}] merged geosite:{cat}")
@@ -197,7 +171,7 @@ def build_target(
         srs_path = target_work / f"geoip-{cat}.srs"
         json_path = target_work / f"geoip-{cat}.json"
         urls = [f"{base}/{cat}.srs" for base in geoip_bases]
-        download_with_fallback(urls, srs_path)
+        srs_path.write_bytes(download(urls))
         data = decompile_srs(sing_box_bin, srs_path, json_path)
         collect_rules(data, buckets)
         print(f"[{name}] merged geoip:{cat}")

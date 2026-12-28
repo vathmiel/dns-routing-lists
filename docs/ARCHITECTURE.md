@@ -41,6 +41,7 @@ flowchart TD
   * `.build/<profile>-allow.clean.txt` — чистый список доменов для финального этапа конвертации.
 
 ### Шаг 2: Компиляция и валидация (`@adguard/hostlist-compiler` v3)
+* Перед компиляцией сборка скачивает удалённые списки в `.build/`. При временной сетевой ошибке или HTTP 503 повторяется только запрос к сбойному источнику (до трёх попыток). Если обязательный список блокировок или HaGeZi Referral Allowlist получить не удалось, сборка останавливается, а в `dist` остаётся предыдущая публикация.
 * Объединяет апстримы и локальные `*-deny.txt` / `strict-ru-telemetry.txt`.
 * Выполняет трансформации верхнего уровня: `RemoveComments` → `Validate` → `Deduplicate` → `Compress` → `TrimLines` → `RemoveEmptyLines`.
 * **`Validate` критически важен для `AdGuard Russian Filter`:** отбрасывает косметические CSS-правила (`##`), URL-пути и браузерные модификаторы (`$domain=`, `$third-party`), оставляя только безопасные доменные правила уровня DNS.
@@ -65,7 +66,7 @@ flowchart TD
 
 Скрипт [`scripts/build_routing.py`](../scripts/build_routing.py) строит единые оптимизированные рулсеты из модульных `.srs`-файлов экосистемы [`hydraponique/roscomvpn-routing`](https://github.com/hydraponique/roscomvpn-routing):
 
-1. **Скачивание с фолбэком:** пробует `cdn.jsdelivr.net`, при ошибке автоматически переключается на `raw.githubusercontent.com` (по 3 попытки с паузой).
+1. **Скачивание с фолбэком:** пробует `cdn.jsdelivr.net`, затем `raw.githubusercontent.com`. При временной ошибке делает до трёх попыток на зеркало, при постоянной (например, HTTP 404) сразу переходит к следующему.
 2. **Декомпиляция и слияние:** вызывает `sing-box rule-set decompile`, рекурсивно извлекает `domain`, `domain_suffix`, `domain_keyword`, `domain_regex`, `ip_cidr`.
 3. **Применение локальных правок:** добавляет записи из `lists/*-extra.txt` и вычитает `lists/*-exclude.txt`.
 4. **Сжатие:**

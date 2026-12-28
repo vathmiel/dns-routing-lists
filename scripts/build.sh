@@ -32,8 +32,12 @@ python3 "${ROOT_DIR}/scripts/prepare_exclusions.py" \
 
 echo "==> 2/5 Compiling DNS blocklist (comfort)"
 for profile in comfort; do
+  python3 "${ROOT_DIR}/scripts/download.py" \
+    "${ROOT_DIR}/config/${profile}.compiler.json" \
+    "${BUILD_DIR}/${profile}.compiler.json"
+
   "${HOSTLIST_CMD[@]}" \
-    -c "${ROOT_DIR}/config/${profile}.compiler.json" \
+    -c "${BUILD_DIR}/${profile}.compiler.json" \
     -o "${BUILD_DIR}/${profile}.adblock.raw.txt"
 
   python3 "${ROOT_DIR}/scripts/convert_dns.py" \

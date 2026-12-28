@@ -5,9 +5,9 @@ from __future__ import annotations
 
 import argparse
 import re
-import sys
-import urllib.request
 from pathlib import Path
+
+from download import download
 
 DOMAIN_RE = re.compile(
     r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$"
@@ -40,17 +40,13 @@ def normalize_domain(raw: str) -> str | None:
 
 def fetch_remote_domains(url: str) -> set[str]:
     domains: set[str] = set()
-    req = urllib.request.Request(url, headers={"User-Agent": "dns-routing-lists-builder/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            text = resp.read().decode("utf-8", errors="ignore")
-        for line in text.splitlines():
-            dom = normalize_domain(line)
-            if dom:
-                domains.add(dom)
-        print(f"[allowlist] fetched {len(domains)} domains from {url}")
-    except Exception as exc:
-        print(f"[allowlist] WARNING: failed to fetch {url}: {exc}", file=sys.stderr)
+    for line in download([url]).decode("utf-8").splitlines():
+        dom = normalize_domain(line)
+        if dom:
+            domains.add(dom)
+    if not domains:
+        raise ValueError(f"No allowlist domains found in {url}")
+    print(f"[allowlist] fetched {len(domains)} domains from {url}")
     return domains
 
 
