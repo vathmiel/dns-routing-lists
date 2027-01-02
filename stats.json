@@ -1,0 +1,98 @@
+{
+  "updated_utc": "2027-01-02T13:23:19Z",
+  "lists": [
+    {
+      "name": "comfort",
+      "type": "dns-blocklist",
+      "updated_utc": "2027-01-02T13:23:05Z",
+      "domains": 384644,
+      "tlds": 0,
+      "allowlist_overrides": 935,
+      "outputs": [
+        "dist/comfort/adblock.txt",
+        "dist/comfort/domains.txt",
+        "dist/comfort/hosts.txt",
+        "dist/comfort/rpz.txt",
+        "dist/comfort/sing-box.json",
+        "dist/comfort/sing-box.srs"
+      ]
+    },
+    {
+      "name": "ru-ads",
+      "type": "dns-blocklist",
+      "updated_utc": "2027-01-02T13:23:17Z",
+      "domains": 5170,
+      "tlds": 0,
+      "allowlist_overrides": 0,
+      "outputs": [
+        "dist/ru-ads/sing-box.srs",
+        "dist/ru-ads/sing-box.json",
+        "dist/ru-ads/domains.txt"
+      ]
+    },
+    {
+      "name": "user-proxy",
+      "type": "sing-box-routing",
+      "updated_utc": "2027-01-02T13:23:11Z",
+      "domain": 0,
+      "domain_suffix": 1058,
+      "domain_keyword": 105,
+      "domain_regex": 6,
+      "ip_cidr": 0,
+      "outputs": [
+        "dist/user-proxy/sing-box.srs",
+        "dist/user-proxy/sing-box.json",
+        "dist/user-proxy/domains.txt",
+        "dist/user-proxy/ip_cidr.txt"
+      ]
+    },
+    {
+      "name": "user-direct",
+      "type": "sing-box-routing",
+      "updated_utc": "2027-01-02T13:23:16Z",
+      "domain": 0,
+      "domain_suffix": 544,
+      "domain_keyword": 9,
+      "domain_regex": 0,
+      "ip_cidr": 22311,
+      "outputs": [
+        "dist/user-direct/sing-box.srs",
+        "dist/user-direct/sing-box.json",
+        "dist/user-direct/domains.txt",
+        "dist/user-direct/ip_cidr.txt"
+      ]
+    },
+    {
+      "name": "server-block",
+      "type": "sing-box-routing",
+      "updated_utc": "2027-01-02T13:23:17Z",
+      "domain": 11,
+      "domain_suffix": 418,
+      "domain_keyword": 118,
+      "domain_regex": 1,
+      "ip_cidr": 27,
+      "outputs": [
+        "dist/server-block/sing-box.srs",
+        "dist/server-block/sing-box.json",
+        "dist/server-block/domains.txt",
+        "dist/server-block/ip_cidr.txt"
+      ]
+    },
+    {
+      "name": "server-warp",
+      "type": "sing-box-routing",
+      "updated_utc": "2027-01-02T13:23:17Z",
+      "domain": 0,
+      "domain_suffix": 779,
+      "domain_keyword": 105,
+      "domain_regex": 5,
+      "ip_cidr": 0,
+      "outputs": [
+        "dist/server-warp/sing-box.srs",
+        "dist/server-warp/sing-box.json",
+        "dist/server-warp/domains.txt",
+        "dist/server-warp/ip_cidr.txt"
+      ]
+    }
+  ]
+}
